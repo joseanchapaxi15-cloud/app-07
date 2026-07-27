@@ -1,31 +1,45 @@
-import { StyleSheet, Text, Touchable, TouchableOpacity, View } from 'react-native'
-import React, { useState } from 'react'
-import { supabase } from '../supabase/Config'
-import { Hechicero, Hechizo } from '../styles/tipo'
+import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import { Hechicero } from '../styles/tipo';
 
-export default function TarjetaHechicero(props : {datos:Hechicero}) {
-let hechicero = props.datos
-const [hechizos , setHechizos] = useState<Hechizo[]>([])
-
-
-async function leerHechizo(idHechicero: string) {
-    const{data , error}= await supabase 
-    .from('hechizo')
-    .select()
-    .eq('idHechicero', idHechicero)
-
-    setHechizos(data as Hechizo[]);
+interface Props {
+  datos: Hechicero;
 }
+
+export default function TarjetaHechicero({ datos }: Props) {
   return (
-    <TouchableOpacity>
-        <Text >{hechicero.nombre}</Text>
-        <Text >{hechicero.nivel}</Text>
-        <Text >{hechicero.manaMaximo}</Text>
-        <Text >{hechicero.manaActual}</Text>
-    </TouchableOpacity>
-   
-  )
-  
+    <View style={styles.card}>
+      <Text style={styles.nombre}>{datos.nombre}</Text>
+      <Text style={styles.texto}>ID: {datos.id}</Text>
+      <Text style={styles.texto}>Nivel: {datos.nivel}</Text>
+      <Text style={styles.texto}>
+        Maná: {datos.manaActual} / {datos.manaMaximo}
+      </Text>
+    </View>
+  );
 }
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    padding: 15,
+    marginVertical: 8,
+    borderRadius: 8,
+    width: 250,
+    elevation: 3, // Sombra para Android
+    shadowColor: '#000', // Sombra para iOS
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+  },
+  nombre: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#485685',
+    marginBottom: 5,
+  },
+  texto: {
+    fontSize: 14,
+    color: '#333',
+  },
+});
